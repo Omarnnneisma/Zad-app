@@ -135,11 +135,15 @@ async function uploadApk(){
   if(!f){say('err','اختر ملف APK أولاً');return;}
   say('info','جارٍ إنشاء الإصدار...');
   try{
-    const rel=await api('/releases',{method:'POST',body:JSON.stringify({tag_name:$('r_tag').value.trim(),name:$('r_name').value.trim(),body:$('r_body').value,draft:false,prerelease:false})});
-    say('info','تم إنشاء الإصدار، جارٍ رفع الملف ('+Math.round(f.size/1048576)+' MB)...');
+    // المستودع يفرض Immutable Releases: يُنشأ الإصدار كمسودة، يُرفع الملف، ثم يُنشر.
+    const rel=await api('/releases',{method:'POST',body:JSON.stringify({tag_name:$('r_tag').value.trim(),name:$('r_name').value.trim(),body:$('r_body').value,draft:true,prerelease:false})});
+    say('info','تم إنشاء المسودة، جارٍ رفع الملف ('+Math.round(f.size/1048576)+' MB)...');
     const up=rel.upload_url.replace('{?name,label}','')+'?name=Zad.apk';
     const r=await fetch(up,{method:'POST',headers:Object.assign(hdr(),{'Content-Type':'application/vnd.android.package-archive'}),body:f});
     if(!r.ok)throw new Error('upload '+r.status+': '+await r.text());
+    say('info','تم رفع الملف، جارٍ نشر الإصدار...');
+    const pub=await fetch('https://api.github.com/repos/'+REPO+'/releases/'+rel.id,{method:'PATCH',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify({draft:false})});
+    if(!pub.ok)throw new Error('publish '+pub.status+': '+await pub.text()+' — ملاحظة: اسم الـ tag لا يمكن إعادة استخدامه بعد نشره مرة، غيّره (مثلاً أضف رقماً).');
     if($('r_bump').checked){$('v_latest').value=$('r_code').value;await saveVersion();}
     say('ok','تم رفع الإصدار ✓\n'+rel.html_url+'\nرابط التحميل الدائم: https://github.com/'+REPO+'/releases/latest/download/Zad.apk');
   }catch(e){say('err','فشل: '+e.message);}
