@@ -1,0 +1,12 @@
+{
+  "announcement": {
+    "enabled": false,
+    "id": 1,
+    "title": "تنبيه",
+    "message": "",
+    "link": ""
+  },
+  "store_url": "https://zadapp.oneapp.dev/",
+  "download_url": "https://github.com/Omarnnneisma/zad-app/releases/latest/download/Zad.apk",
+  "min_supported_version": 1
+}
