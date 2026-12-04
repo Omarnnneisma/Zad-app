@@ -1,0 +1,8 @@
+{
+  "latest_version_code": 4,
+  "min_required_version": 1,
+  "force_update": true,
+  "update_title": "تحديث جديد متاح",
+  "update_message": "يتوفر إصدار جديد من تطبيق زاد. يرجى التحديث إلى أحدث إصدار للاستمرار في الاستخدام.",
+  "download_url": "https://github.com/Omarnnneisma/zad-app/releases/latest/download/Zad.apk"
+}
