@@ -2,13 +2,13 @@
 
 # زاد (Zad) 🕌
 
-**رفيقك اليومي للقرآن والأذكار وتتبع العبادات — صدقة جارية مجانية 100% وبدون إعلانات**
+**رفيقك اليومي للقرآن والأذكار وتتبع العبادات — مجاني 100% وبدون إعلانات**
 
 <p>
 <img src="assets/icon.png" width="120" alt="أيقونة زاد">
 </p>
 
-[![الإصدار](https://img.shields.io/badge/الإصدار-1.2.1-D9B45B)](https://github.com/Omarnnneisma/zad-app/releases/latest)
+[![الإصدار](https://img.shields.io/badge/الإصدار-1.3-D9B45B)](https://github.com/Omarnnneisma/zad-app/releases/latest)
 [![الحجم](https://img.shields.io/badge/الحجم-9.4%20MB-D9B45B)](https://github.com/Omarnnneisma/zad-app/releases/latest)
 [![أندرويد](https://img.shields.io/badge/أندرويد-8.0%2B-D9B45B)](https://github.com/Omarnnneisma/zad-app/releases/latest)
 
@@ -48,10 +48,6 @@
 
 - يتحقق التطبيق تلقائياً من `version.json`، ويعرض تنبيهاً عند توفر تحديث إجباري.
 - إعدادات وتنبيهات ديناميكية عن بُعد عبر `config.json` دون الحاجة لإصدار جديد.
-
-## 🤲 وقف وصدقة جارية
-
-هذا التطبيق صدقة جارية عن أرواح المؤمنين والمؤمنات، مجاني 100% وسيبقى كذلك بإذن الله. لا تنسونا من صالح دعائكم.
 
 ---
 
